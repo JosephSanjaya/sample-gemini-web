@@ -1,0 +1,111 @@
+/* ============================================================
+   Sidebar Navigation
+   ============================================================ */
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--z-sticky);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* ── Header (brand) ── */
+.sidebar__header {
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--hairline-subtle);
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.sidebar__brand-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar__brand-name {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--on-surface);
+  line-height: 20px;
+}
+
+.sidebar__brand-sub {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--on-surface-muted);
+  letter-spacing: 0.02em;
+  line-height: 16px;
+  margin-top: 1px;
+}
+
+/* ── Nav ── */
+.sidebar__nav {
+  flex: 1;
+  padding: var(--space-3) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--on-surface-muted);
+  text-decoration: none;
+  transition: background 0.15s ease-out, color 0.15s ease-out;
+  min-height: 36px;
+}
+
+.sidebar__nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--on-surface);
+}
+
+.sidebar__nav-item.is-active {
+  background: var(--primary-muted);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.sidebar__nav-item svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.sidebar__nav-item.is-active svg,
+.sidebar__nav-item:hover svg {
+  opacity: 1;
+}
+
+/* ── Footer (New Analysis button) ── */
+.sidebar__footer {
+  padding: var(--space-4) var(--space-3);
+  border-top: 1px solid var(--hairline-subtle);
+}
+
+.sidebar__new-btn {
+  width: 100%;
+  justify-content: center;
+  gap: var(--space-2);
+}

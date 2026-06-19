@@ -1,0 +1,147 @@
+/* ============================================================
+   Responsive — Mobile, Tablet, Desktop
+   ============================================================ */
+
+/* ── Tablet (768–1023px) ── */
+@media (max-width: 1023px) {
+  .right-panel {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sidebar {
+    width: 48px;
+    min-width: 48px;
+    overflow: visible;
+  }
+
+  .sidebar__brand-name,
+  .sidebar__brand-sub,
+  .sidebar__nav-item span,
+  .sidebar__new-btn span:last-child {
+    display: none;
+  }
+
+  .sidebar__nav-item {
+    justify-content: center;
+    padding: var(--space-2);
+  }
+
+  .sidebar__header {
+    padding: var(--space-2);
+  }
+
+  .sidebar__brand {
+    justify-content: center;
+    padding: var(--space-2);
+  }
+
+  .sidebar__footer {
+    padding: var(--space-2);
+  }
+
+  .sidebar__new-btn {
+    padding: var(--space-2);
+    min-width: 36px;
+  }
+}
+
+/* ── Mobile (< 768px) ── */
+@media (max-width: 767px) {
+  .topbar__hamburger {
+    display: flex;
+  }
+
+  /* Sidebar becomes off-canvas drawer */
+  .sidebar {
+    position: fixed;
+    left: -240px;
+    top: 48px;
+    bottom: 0;
+    width: 240px;
+    z-index: var(--z-modal);
+    transition: left 0.25s ease-out;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.is-open {
+    left: 0;
+  }
+
+  /* Step tracker becomes horizontal scrollable strip */
+  .step-tracker {
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    padding: var(--space-3) var(--space-4);
+    height: 64px;
+    min-height: 64px;
+    border-right: none;
+    border-bottom: 1px solid var(--hairline-subtle);
+    overflow-x: auto;
+    gap: 0;
+  }
+
+  .step-tracker__connector {
+    width: auto;
+    height: 1px;
+    flex-grow: 1;
+    min-height: unset;
+    min-width: 24px;
+  }
+
+  .step-tracker__label {
+    display: none;
+  }
+
+  .step-tracker__node[data-step="start"]::after {
+    display: none;
+  }
+
+  /* Stack main content */
+  .app-body {
+    flex-direction: column;
+  }
+
+  .main-content {
+    padding: var(--space-4);
+  }
+
+  /* FAB for mobile submit */
+  #analyzeBtn {
+    position: fixed;
+    bottom: var(--space-6);
+    right: var(--space-6);
+    z-index: var(--z-sticky);
+    border-radius: 28px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    box-shadow: var(--shadow-lg);
+  }
+
+  #analyzeBtn .btn__label { display: none; }
+  #analyzeBtn .form-actions__shortcut { display: none; }
+
+  .form-actions__shortcut {
+    display: none;
+  }
+
+  /* Table horizontal scroll with sticky first column */
+  .data-table td:first-child,
+  .data-table th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+}
+
+/* ── Wide screens (1440px+) ── */
+@media (min-width: 1440px) {
+  .main-content > * {
+    max-width: 896px;
+  }
+}

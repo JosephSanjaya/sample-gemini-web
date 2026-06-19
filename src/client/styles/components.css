@@ -1,0 +1,229 @@
+/* ============================================================
+   Shared Components: Buttons, Badges, Toasts, Error Banner
+   ============================================================ */
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 24px;
+  cursor: pointer;
+  border: none;
+  padding: 10px var(--space-5);
+  min-height: 40px;
+  transition: background 0.15s ease-out, opacity 0.15s ease-out, transform 0.1s ease-out;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Primary */
+.btn--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn--primary:disabled {
+  background: var(--hairline);
+  color: var(--on-surface-disabled);
+  cursor: not-allowed;
+  transform: none;
+  opacity: 1;
+}
+
+/* Secondary */
+.btn--secondary {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--on-surface);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--on-surface-muted);
+}
+
+/* Ghost */
+.btn--ghost {
+  background: transparent;
+  border: none;
+  color: var(--on-surface-muted);
+  padding: var(--space-2) var(--space-3);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  color: var(--on-surface);
+  background: var(--surface-hover);
+}
+
+/* Large variant */
+.btn--large {
+  padding: 12px var(--space-8);
+  font-size: var(--text-body);
+  min-height: 44px;
+}
+
+/* Loading state */
+.btn .btn__loading-text { display: none; }
+.btn .btn__spinner      { display: none; }
+
+.btn.is-loading .btn__label       { display: none; }
+.btn.is-loading .btn__spinner     { display: flex; }
+.btn.is-loading .btn__loading-text { display: inline; color: var(--accent); }
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--accent);
+}
+
+/* ── Badge / Status Pill ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.badge--processing { background: var(--primary-muted);  color: var(--primary); }
+.badge--analyzing  { background: var(--primary-muted);  color: var(--accent); }
+.badge--complete   { background: var(--success-muted);  color: var(--success); }
+.badge--warning    { background: var(--warning-muted);  color: var(--warning); }
+.badge--error      { background: var(--danger-muted);   color: var(--danger); }
+
+/* ── Error Banner ── */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--danger-muted);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  color: var(--danger);
+  font-size: var(--text-body);
+  animation: slide-up 0.2s ease-out;
+  max-width: 896px;
+}
+
+.error-banner[hidden] { display: none; }
+
+.error-banner__dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: var(--text-small);
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  min-height: 24px;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-banner__dismiss:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ── Toast Notifications ── */
+.toast-container {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-small);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-md);
+  animation: slide-up 0.2s ease-out;
+  pointer-events: all;
+  max-width: 320px;
+}
+
+.toast--success { border-color: var(--success); }
+.toast--error   { border-color: var(--danger); }
+
+/* ── Data Table ── */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--on-surface-muted);
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+  letter-spacing: 0.02em;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: var(--z-raised);
+  white-space: nowrap;
+}
+
+.data-table td {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-body);
+  color: var(--on-surface);
+  padding: 10px var(--space-3);
+  border-bottom: 1px solid var(--hairline-subtle);
+  white-space: nowrap;
+}
+
+.data-table tr:hover td {
+  background: var(--surface-hover);
+}
+
+.data-table .text-right {
+  text-align: right;
+}
+
+.data-table .positive { color: var(--success); }
+.data-table .negative { color: var(--danger); }
+.data-table .neutral  { color: var(--on-surface-muted); }
+
+/* Delta cell with arrow icon */
+.delta-positive::before { content: "↑ "; }
+.delta-negative::before { content: "↓ "; }

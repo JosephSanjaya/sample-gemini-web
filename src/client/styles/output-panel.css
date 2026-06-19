@@ -1,0 +1,188 @@
+/* ============================================================
+   Output / Answer Panel
+   ============================================================ */
+
+.output-panel {
+  padding: var(--space-6);
+  animation: slide-up 0.25s ease-out;
+}
+
+.output-panel[hidden] { display: none; }
+
+/* ── Header ── */
+.output-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--hairline-subtle);
+}
+
+.output-panel__timestamp {
+  font-size: var(--text-small);
+  color: var(--on-surface-muted);
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+}
+
+.output-panel__badges {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* ── Sections ── */
+.output-section {
+  margin-bottom: var(--space-6);
+}
+
+.output-section[hidden] { display: none; }
+
+.output-section__label {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--on-surface-muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+/* ── Summary ── */
+.output-summary {
+  font-size: var(--text-body);
+  color: var(--on-surface);
+  line-height: 24px;
+}
+
+/* ── Streaming text ── */
+.output-streaming {
+  font-size: var(--text-body);
+  color: var(--on-surface-muted);
+  line-height: 24px;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-small);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: var(--space-3);
+  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline-subtle);
+}
+
+.output-streaming[hidden] { display: none; }
+
+.streaming-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: pulse 1s ease-in-out infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+/* ── Raw Answer (markdown rendered) ── */
+.output-raw {
+  font-size: var(--text-body);
+  color: var(--on-surface);
+  line-height: 24px;
+}
+
+.output-raw h2 {
+  font-size: var(--text-heading-3);
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: var(--space-4) 0 var(--space-2);
+  line-height: 24px;
+}
+
+.output-raw h3 {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--on-surface);
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.output-raw p {
+  margin-bottom: var(--space-3);
+}
+
+.output-raw ul, .output-raw ol {
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-3);
+  list-style: revert;
+}
+
+.output-raw li {
+  margin-bottom: var(--space-1);
+}
+
+.output-raw code {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-small);
+  background: var(--surface-elevated);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+}
+
+.output-raw strong {
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+/* ── Next Steps ── */
+.next-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: decimal;
+  padding-left: var(--space-6);
+  counter-reset: steps;
+}
+
+.next-steps li {
+  font-size: var(--text-body);
+  color: var(--on-surface);
+  line-height: 24px;
+  counter-increment: steps;
+}
+
+/* ── Citations ── */
+.citations-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.citation-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  font-family: var(--font-mono);
+  color: var(--on-surface-muted);
+}
+
+.citation-tag svg {
+  flex-shrink: 0;
+}
+
+/* ── Footer ── */
+.output-footer {
+  display: flex;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline-subtle);
+  flex-wrap: wrap;
+}

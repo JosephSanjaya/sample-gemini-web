@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinAnalyst AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/sidebar.css" />
+    <link rel="stylesheet" href="./styles/step-tracker.css" />
+    <link rel="stylesheet" href="./styles/input-panel.css" />
+    <link rel="stylesheet" href="./styles/output-panel.css" />
+    <link rel="stylesheet" href="./styles/right-panel.css" />
+    <link rel="stylesheet" href="./styles/responsive.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Bar -->
+      <header class="topbar" role="banner">
+        <div class="topbar__logo">
+          <span class="topbar__logo-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="2" width="7" height="7" rx="1" fill="#3b82f6"/>
+              <rect x="11" y="2" width="7" height="7" rx="1" fill="#3b82f6" opacity="0.6"/>
+              <rect x="2" y="11" width="7" height="7" rx="1" fill="#3b82f6" opacity="0.6"/>
+              <rect x="11" y="11" width="7" height="7" rx="1" fill="#3b82f6" opacity="0.3"/>
+            </svg>
+          </span>
+          <span class="topbar__logo-text">FinAnalyst AI</span>
+        </div>
+        <div class="topbar__actions">
+          <button class="topbar__icon-btn" aria-label="Live status" id="liveStatusBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="2"/>
+              <path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M20.49 3.51a12 12 0 0 1 0 16.97M3.51 20.49a12 12 0 0 1 0-16.97"/>
+            </svg>
+          </button>
+          <button class="topbar__icon-btn" aria-label="User account">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+          <button class="topbar__hamburger" aria-label="Open menu" id="hamburgerBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- App Body -->
+      <div class="app-body">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Navigation">
+          <div class="sidebar__header">
+            <div class="sidebar__brand">
+              <span class="sidebar__brand-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                  <rect x="2" y="2" width="7" height="7" rx="1" fill="#3b82f6"/>
+                  <rect x="11" y="2" width="7" height="7" rx="1" fill="#3b82f6" opacity="0.6"/>
+                  <rect x="2" y="11" width="7" height="7" rx="1" fill="#3b82f6" opacity="0.6"/>
+                  <rect x="11" y="11" width="7" height="7" rx="1" fill="#3b82f6" opacity="0.3"/>
+                </svg>
+              </span>
+              <div>
+                <div class="sidebar__brand-name">Intelligence</div>
+                <div class="sidebar__brand-sub">SENIOR ANALYST MODE</div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="sidebar__nav" aria-label="Main navigation">
+            <a href="#" class="sidebar__nav-item" data-view="overview">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              Overview
+            </a>
+            <a href="#" class="sidebar__nav-item" data-view="documents">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Documents
+            </a>
+            <a href="#" class="sidebar__nav-item" data-view="history">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Analysis History
+            </a>
+            <a href="#" class="sidebar__nav-item" data-view="settings">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              Settings
+            </a>
+          </nav>
+
+          <div class="sidebar__footer">
+            <button class="btn btn--primary sidebar__new-btn" id="newAnalysisBtn" aria-label="Start new analysis (Cmd+N)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              New Analysis
+            </button>
+          </div>
+        </aside>
+
+        <!-- Sidebar overlay for mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+        <!-- Step Tracker -->
+        <div class="step-tracker" aria-label="Analysis workflow progress" role="status">
+          <div class="step-tracker__node step-node step-node--circle step-node--complete" data-step="start" aria-label="Start - complete">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="step-tracker__connector step-connector--complete"></div>
+
+          <div class="step-tracker__node step-node step-node--parallelogram step-node--active" data-step="input" aria-label="Input - active">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <div class="step-tracker__label step-tracker__label--active">INPUT</div>
+          <div class="step-tracker__connector" id="connectorInputProcess"></div>
+
+          <div class="step-tracker__node step-node step-node--rect step-node--pending" data-step="process" aria-label="Process - pending" id="stepProcess">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-4 4h16l-4-4z"/></svg>
+          </div>
+          <div class="step-tracker__label" id="labelProcess">PROCESS</div>
+          <div class="step-tracker__connector" id="connectorProcessResult"></div>
+
+          <div class="step-tracker__node step-node step-node--parallelogram step-node--pending" data-step="result" aria-label="Result - pending" id="stepResult">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="step-tracker__label" id="labelResult">RESULT</div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+          <!-- Input Panel -->
+          <section class="panel input-panel" id="inputPanel" aria-labelledby="inputPanelTitle">
+            <div class="panel__header">
+              <h1 class="panel__title" id="inputPanelTitle">New Analysis Session</h1>
+              <p class="panel__subtitle">Define your query and upload supporting documentation to begin.</p>
+            </div>
+
+            <form class="analysis-form" id="analysisForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="questionInput">
+                  What financial question would you like to explore?
+                </label>
+                <textarea
+                  id="questionInput"
+                  name="question"
+                  class="form-textarea"
+                  placeholder="e.g., 'Analyse the year-over-year revenue growth of Company X compared to its primary competitors in the SaaS sector for Q3...'"
+                  rows="5"
+                  aria-required="true"
+                  aria-describedby="questionError"
+                ></textarea>
+                <span class="form-error" id="questionError" role="alert" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contextInput">
+                  Context <span class="form-label__optional">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="contextInput"
+                  name="context"
+                  class="form-input"
+                  placeholder="Industry vertical, specific accounting standards, comparison period..."
+                />
+              </div>
+
+              <!-- File Upload Section -->
+              <div class="upload-section">
+                <h2 class="upload-section__title">Supporting Documentation</h2>
+
+                <div
+                  class="dropzone"
+                  id="dropzone"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Drag and drop documents here, or press Enter to browse"
+                  aria-describedby="dropzoneHint"
+                >
+                  <svg class="dropzone__icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <polyline points="16 16 12 12 8 16"/>
+                    <line x1="12" y1="12" x2="12" y2="21"/>
+                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                  </svg>
+                  <p class="dropzone__text">Drag and drop documents here</p>
+                  <p class="dropzone__hint" id="dropzoneHint">Supports PDF, CSV, XLSX (Max 50MB per file)</p>
+                  <button type="button" class="btn btn--secondary dropzone__browse" id="browseBtn">
+                    Browse Files
+                  </button>
+                  <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,.csv,.xlsx,.xls,.txt"
+                    multiple
+                    class="visually-hidden"
+                    aria-label="File upload input"
+                    tabindex="-1"
+                  />
+                </div>
+
+                <!-- Uploaded files list -->
+                <ul class="file-list" id="fileList" aria-label="Uploaded files" aria-live="polite"></ul>
+              </div>
+
+              <!-- Submit -->
+              <div class="form-actions">
+                <button
+                  type="submit"
+                  class="btn btn--primary btn--large"
+                  id="analyzeBtn"
+                  aria-describedby="analyzeBtnTooltip"
+                >
+                  <span class="btn__label">Analyze</span>
+                  <span class="btn__spinner" aria-hidden="true" hidden>
+                    <svg class="spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                    </svg>
+                  </span>
+                  <span class="btn__loading-text" hidden>Analyzing…</span>
+                </button>
+                <span class="form-actions__shortcut" aria-label="Keyboard shortcut: Command + Enter">⌘ Enter</span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Output Panel (hidden until analysis completes) -->
+          <section
+            class="panel output-panel"
+            id="outputPanel"
+            aria-labelledby="outputTitle"
+            aria-live="polite"
+            hidden
+          >
+            <div class="output-panel__header">
+              <div>
+                <h2 class="panel__title" id="outputTitle">Analysis Result</h2>
+                <p class="output-panel__timestamp" id="outputTimestamp"></p>
+              </div>
+              <div class="output-panel__badges" id="outputBadges"></div>
+            </div>
+
+            <!-- Summary -->
+            <div class="output-section">
+              <h3 class="output-section__label">Executive Summary</h3>
+              <p class="output-summary" id="outputSummary"></p>
+            </div>
+
+            <!-- Streaming text (while processing) -->
+            <div class="output-streaming" id="outputStreaming" hidden aria-label="Streaming analysis output">
+              <div class="streaming-cursor"></div>
+            </div>
+
+            <!-- Metrics table -->
+            <div class="output-section" id="metricsSection" hidden>
+              <h3 class="output-section__label">Key Metrics</h3>
+              <div class="table-scroll">
+                <table class="data-table" aria-label="Financial metrics">
+                  <thead>
+                    <tr>
+                      <th scope="col">Metric</th>
+                      <th scope="col" class="text-right">Value</th>
+                      <th scope="col" class="text-right">Change</th>
+                      <th scope="col">Source</th>
+                    </tr>
+                  </thead>
+                  <tbody id="metricsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Full analysis -->
+            <div class="output-section" id="rawAnswerSection" hidden>
+              <h3 class="output-section__label">Detailed Analysis</h3>
+              <div class="output-raw" id="outputRaw"></div>
+            </div>
+
+            <!-- Next steps -->
+            <div class="output-section" id="nextStepsSection" hidden>
+              <h3 class="output-section__label">Recommended Next Steps</h3>
+              <ol class="next-steps" id="nextStepsList"></ol>
+            </div>
+
+            <!-- Citations -->
+            <div class="output-section" id="citationsSection" hidden>
+              <h3 class="output-section__label">Sources</h3>
+              <ul class="citations-list" id="citationsList"></ul>
+            </div>
+
+            <!-- Footer actions -->
+            <div class="output-footer">
+              <button class="btn btn--ghost" id="copyBtn" aria-label="Copy analysis to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                Copy
+              </button>
+              <button class="btn btn--ghost" id="exportBtn" aria-label="Export analysis as PDF">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Export PDF
+              </button>
+              <button class="btn btn--ghost" id="newFromResultBtn" aria-label="Start a new analysis">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                New Analysis
+              </button>
+            </div>
+          </section>
+
+          <!-- Error state -->
+          <div class="error-banner" id="errorBanner" role="alert" aria-live="assertive" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="errorMessage"></span>
+            <button class="error-banner__dismiss" id="dismissError" aria-label="Dismiss error">✕</button>
+          </div>
+        </main>
+
+        <!-- Right Panel -->
+        <aside class="right-panel" aria-label="Quick guide and recent documents">
+          <!-- Quick Guide -->
+          <section class="right-section" aria-labelledby="quickGuideTitle">
+            <h2 class="right-section__title" id="quickGuideTitle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              Quick Guide
+            </h2>
+            <div class="guide-card">
+              <h3 class="guide-card__title">Better Results</h3>
+              <p class="guide-card__text">Mention specific dates or periods to narrow down the data scanning process.</p>
+            </div>
+            <div class="guide-card">
+              <h3 class="guide-card__title">Data Safety</h3>
+              <p class="guide-card__text">All documents are encrypted and analyzed in a sandboxed senior analyst instance.</p>
+            </div>
+          </section>
+
+          <!-- Recent Documents -->
+          <section class="right-section" aria-labelledby="recentDocsTitle">
+            <h2 class="right-section__title" id="recentDocsTitle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Recent Documents
+            </h2>
+            <ul class="recent-docs" aria-label="Recent documents list">
+              <li class="recent-doc-item">
+                <span class="recent-doc-item__icon recent-doc-item__icon--xlsx" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+                </span>
+                <div class="recent-doc-item__info">
+                  <span class="recent-doc-item__name">Q2_Cash_Flow.xlsx</span>
+                  <span class="recent-doc-item__meta">2H AGO · 1.2MB</span>
+                </div>
+              </li>
+              <li class="recent-doc-item">
+                <span class="recent-doc-item__icon recent-doc-item__icon--pdf" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                <div class="recent-doc-item__info">
+                  <span class="recent-doc-item__name">Market_Trends_2024.pdf</span>
+                  <span class="recent-doc-item__meta">YESTERDAY · 4.5MB</span>
+                </div>
+              </li>
+              <li class="recent-doc-item">
+                <span class="recent-doc-item__icon recent-doc-item__icon--csv" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+                </span>
+                <div class="recent-doc-item__info">
+                  <span class="recent-doc-item__name">Transaction_Logs_Final.csv</span>
+                  <span class="recent-doc-item__meta">3D AGO · 846KB</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Upgrade Card -->
+          <div class="upgrade-card" aria-label="Upgrade to Pro">
+            <div class="upgrade-card__image" aria-hidden="true">
+              <div class="upgrade-card__image-bg"></div>
+            </div>
+            <div class="upgrade-card__body">
+              <h3 class="upgrade-card__title">Advanced Forecasting</h3>
+              <p class="upgrade-card__text">Unlock predictive analytics and Monte Carlo simulations with our Pro plan.</p>
+              <button class="btn btn--secondary upgrade-card__btn">UPGRADE NOW</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

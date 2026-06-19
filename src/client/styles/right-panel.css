@@ -1,0 +1,208 @@
+/* ============================================================
+   Right Panel — Quick Guide, Recent Docs, Upgrade Card
+   ============================================================ */
+
+.right-panel {
+  width: 280px;
+  min-width: 280px;
+  background: var(--surface);
+  border-left: 1px solid var(--hairline);
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  flex-shrink: 0;
+}
+
+/* ── Section ── */
+.right-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.right-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-heading-3);
+  font-weight: 600;
+  color: var(--on-surface);
+  line-height: 24px;
+}
+
+/* ── Guide Cards ── */
+.guide-card {
+  background: var(--surface-elevated);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  transition: background 0.15s ease-out;
+}
+
+.guide-card:hover {
+  background: var(--surface-hover);
+}
+
+.guide-card__title {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: var(--space-1);
+  line-height: 20px;
+}
+
+.guide-card__text {
+  font-size: var(--text-small);
+  color: var(--on-surface-muted);
+  line-height: 20px;
+}
+
+/* ── Recent Docs ── */
+.recent-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recent-doc-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background 0.15s ease-out;
+}
+
+.recent-doc-item:hover {
+  background: var(--surface-hover);
+}
+
+.recent-doc-item__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recent-doc-item__icon--xlsx {
+  background: #052e1c;
+  color: var(--success);
+}
+
+.recent-doc-item__icon--pdf {
+  background: var(--danger-muted);
+  color: var(--danger);
+}
+
+.recent-doc-item__icon--csv {
+  background: var(--primary-muted);
+  color: var(--primary);
+}
+
+.recent-doc-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.recent-doc-item__name {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--on-surface);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 20px;
+}
+
+.recent-doc-item__meta {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--on-surface-disabled);
+  letter-spacing: 0.02em;
+  line-height: 16px;
+}
+
+/* ── Upgrade Card ── */
+.upgrade-card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+.upgrade-card__image {
+  height: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.upgrade-card__image-bg {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(6, 182, 212, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+    linear-gradient(135deg, #0d2040 0%, #0a1628 50%, #091520 100%);
+  position: relative;
+}
+
+/* Circuit-board decorative pattern */
+.upgrade-card__image-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.3;
+}
+
+.upgrade-card__image-bg::after {
+  content: "⬡";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  color: var(--accent);
+  opacity: 0.4;
+  text-shadow: 0 0 20px var(--accent);
+}
+
+.upgrade-card__body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.upgrade-card__title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 24px;
+}
+
+.upgrade-card__text {
+  font-size: var(--text-small);
+  color: var(--on-surface-muted);
+  line-height: 20px;
+}
+
+.upgrade-card__btn {
+  width: 100%;
+  justify-content: center;
+  font-size: var(--text-caption);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-2);
+}

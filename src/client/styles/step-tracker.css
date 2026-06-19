@@ -1,0 +1,130 @@
+/* ============================================================
+   Vertical Step Tracker
+   START → INPUT → PROCESS → RESULT
+   ============================================================ */
+
+.step-tracker {
+  width: 80px;
+  min-width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-8) 0 var(--space-8);
+  gap: 0;
+  flex-shrink: 0;
+  border-right: 1px solid var(--hairline-subtle);
+  background: var(--surface);
+}
+
+/* ── Step Node Base ── */
+.step-node {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  color: var(--on-surface-muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease-out, color 0.2s ease-out, background 0.2s ease-out;
+}
+
+/* Shape variants */
+.step-node--circle {
+  border-radius: 50%;
+}
+
+.step-node--rect {
+  border-radius: var(--radius-sm);
+}
+
+.step-node--parallelogram {
+  clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+  border-radius: 0;
+  /* Border via outline trick since clip-path cuts box model */
+}
+
+/* ── States ── */
+.step-node--pending {
+  border-color: var(--hairline);
+  color: var(--on-surface-disabled);
+  background: var(--surface-elevated);
+}
+
+.step-node--active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-muted);
+}
+
+.step-node--processing {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-elevated);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.step-node--complete {
+  border-color: var(--success);
+  color: var(--success);
+  background: var(--success-muted);
+}
+
+/* ── Connector Lines ── */
+.step-tracker__connector {
+  width: 1px;
+  flex-grow: 1;
+  min-height: 32px;
+  background: var(--hairline);
+  transition: background 0.3s ease-out;
+}
+
+.step-tracker__connector--complete {
+  background: var(--success);
+}
+
+/* ── Labels ── */
+.step-tracker__label {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--on-surface-disabled);
+  letter-spacing: 0.02em;
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-1);
+  text-align: center;
+  line-height: 16px;
+}
+
+.step-tracker__label--active {
+  color: var(--primary);
+}
+
+.step-tracker__label--complete {
+  color: var(--success);
+}
+
+.step-tracker__label--processing {
+  color: var(--accent);
+}
+
+/* ── START label (inline with node) ── */
+.step-tracker__node {
+  position: relative;
+}
+
+/* Pseudo-label for START node */
+.step-tracker__node[data-step="start"]::after {
+  content: "START";
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--success);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
